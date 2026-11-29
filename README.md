@@ -17,6 +17,8 @@ Generate text and build conversations with OpenAI models through Ace Data Cloud.
 export ACEDATACLOUD_API_KEY='YOUR_API_KEY'
 ```
 
+[Detailed API key guide](https://platform.acedata.cloud/documents/platform-credential-create?lang=en) · [Current pricing](https://platform.acedata.cloud/services/openai?lang=en)
+
 ## Quickstart
 
 ### Request
@@ -114,6 +116,10 @@ Explore the supported endpoints and integration guides for OpenAI generation.
 ## Chat and Responses Billing
 
 Accepted compatible-model requests on `/openai/chat/completions` (alias `/v1/chat/completions`) and `/openai/responses` (alias `/v1/responses`) are billed for the selected model's input, output, and cache usage, not a fixed fee for switching API formats. Chat Completions `usage.prompt_tokens` and Responses `usage.input_tokens` include cached tokens; reported cache usage is charged at the corresponding cache rates. Check the console's current model prices and the response's `usage.cost` when present. See the [Chat Completions guide](docs/openai_chat_completion_api_integration_guide.md#token-and-cache-billing) and [Responses guide](docs/openai_responses_api_integration_guide.md#token-and-cache-billing) for details.
+
+## Gemini on Responses
+
+The Responses endpoint also accepts `gemini-3.8-flash`, `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-hydrogen` and `gemini-4-neon` for text or image input and text output. Use `/openai/responses` or `/v1/responses` with `model` and `input`; read `output_text` content blocks inside `output`. Omit `store` or set it to `false`, omit `previous_response_id`, and pass client-managed history in `input`. See the [Responses guide](docs/openai_responses_api_integration_guide.md#gemini-38-flash-and-gemini-4) for streaming and client-executed function tools.
 
 ## Regional catalog availability
 

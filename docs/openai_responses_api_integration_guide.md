@@ -1,12 +1,22 @@
 # OpenAI Responses API Application and Usage
 
-OpenAI recently provided an interface for creating model responses. It allows for text or image input to generate text or image output. You can have the model call your own custom code or use built-in tools, such as web search or file search, to use your own data as input for the model's response.
-
-This document mainly describes the usage process of the OpenAI Responses API, which allows us to easily utilize the official OpenAI model response creation feature.
+The Responses API uses the OpenAI-compatible request and response format. Input types, tools and conversation features depend on the selected model. Use `/openai/responses` or its public alias `/v1/responses`.
 
 ## Token and Cache Billing
 
 Compatible model requests accepted by the platform are billed for the selected model's input, output, and cache usage. Responses `usage.input_tokens` includes reported cached tokens; the cached portion is charged at the corresponding cache rate, rather than charging those tokens again at the regular input rate. Switching API formats does not turn token billing into a fixed per-request fee. Refer to the console's current model prices and the response's `usage.cost` when present for the charge.
+
+## Gemini 3.8 Flash and Gemini 4
+
+Use `gemini-3.8-flash`, `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-hydrogen` or `gemini-4-neon` on `POST /v1/responses` (also available at `/openai/responses`). These models accept text or image input and generate text. A minimal request body is:
+
+```json
+{"model":"gemini-4-neon","input":"Reply only OK","store":false}
+```
+
+Read ordinary text from `output` message items containing `output_text` content blocks. Set `stream: true` to consume incremental text in `response.output_text.delta` events.
+
+Keep conversation history on the client and pass it in the next request's `input` array. Omit `previous_response_id`; omit `store` or set it to `false`. For `function` tools, execute the function on the client, retain the previous input and complete output items, then append a `function_call_output` with the matching `call_id`. Do not assume server-side conversation storage or built-in tools are available for these models.
 
 ## GPT-6.2 Astra and Sol
 
@@ -18,13 +28,12 @@ Set `model: "gpt-6.1-terra"` on `/openai/responses` or its public alias `/v1/res
 
 ## Application Process
 
-To use the OpenAI Responses API, you can first go to the [OpenAI Responses API](https://platform.acedata.cloud/documents/81e285a6-d010-4a2d-a3a8-ca113d4ef82a) page and click the "Acquire" button to obtain the credentials needed for the request:
+1. Open [Applications](https://platform.acedata.cloud/console/applications?lang=en) and sign in or register.
+2. Find **General Application**, initialize it if needed, and click the copy button marked **1**. Confirm service access and enough balance.
 
-![](https://cdn.acedata.cloud/nyq0xz.png)
+![Copy the API key from General Application using the button marked 1](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-If you are not logged in or registered, you will be automatically redirected to the login page inviting you to register and log in. After logging in or registering, you will be automatically returned to the current page.
-
-When applying for the first time, there will be a free quota available, allowing you to use the API for free.
+Replace `YOUR_API_TOKEN` in the examples with the copied key. Keep it on your server and out of shared code. See the [detailed key guide](https://platform.acedata.cloud/documents/platform-credential-create?lang=en), [Responses reference](https://platform.acedata.cloud/documents/openai-responses?lang=en) and [current model pricing](https://platform.acedata.cloud/models?lang=en).
 
 ## Basic Usage
 
@@ -133,7 +142,7 @@ You can see that the `content` field in `output` contains the specific content o
 
 This interface also supports streaming responses, which is very useful for web integration, allowing the webpage to display results word by word.
 
-If you want to return responses in a streaming manner, you can change the `stream` parameter in the request header to `true`.
+For streaming, set `stream` in the JSON request body to `true` and consume the returned Server-Sent Events rather than parsing the entire response as one JSON document.
 
 Modify as shown in the figure, but the calling code needs to have corresponding changes to support streaming responses.
 
@@ -150,7 +159,7 @@ url = "https://api.acedata.cloud/openai/responses"
 
 headers = {
     "accept": "application/json",
-    "authorization": "Bearer {token}",
+    "authorization": "Bearer YOUR_API_TOKEN",
     "content-type": "application/json"
 }
 
@@ -160,18 +169,19 @@ payload = {
     "stream": True
 }
 
-response = requests.post(url, json=payload, headers=headers)
-print(response.text)
+with requests.post(url, json=payload, headers=headers, stream=True) as response:
+    response.raise_for_status()
+    for line in response.iter_lines():
+        if line:
+            print(line.decode("utf-8"))
 ```
 
-The output effect is as follows:
+Recorded SSE excerpt (model-specific metadata omitted):
 
-```json
-data: {"type": "response.created", "sequence_number": 0, "response": {"id": "resp_68a9837bb9bc8190b403947311db6faa0721186e8fbb89d0", "object": "response", "created_at": 1755939707, "status": "in_progress", "background": false, "content_filters": null, "error": null, "incomplete_details": null, "instructions": null, "max_output_tokens": null, "max_tool_calls": null, "model": "gpt-4.1-data", "output": [], "parallel_tool_calls": true, "previous_response_id": null, "prompt_cache_key": null, "reasoning": {"effort": null, "summary": null}, "safety_identifier": null, "service_tier": "auto", "store": true, "temperature": 1.0, "text": {"format": {"type": "text"}}, "tool_choice": "auto", "tools": [], "top_p": 1.0, "truncation": "disabled", "usage": null, "user": null, "metadata": {}}, "model": "gpt-4.1"} 
+```text
+data: {"type": "response.created", "sequence_number": 0, "response": {"id": "resp_68a9837bb9bc8190b403947311db6faa0721186e8fbb89d0", "object": "response", "created_at": 1755939707, "status": "in_progress", "background": false, "content_filters": null, "error": null, "incomplete_details": null, "instructions": null, "max_output_tokens": null, "max_tool_calls": null, "output": [], "parallel_tool_calls": true, "previous_response_id": null, "prompt_cache_key": null, "reasoning": {"effort": null, "summary": null}, "safety_identifier": null, "service_tier": "auto", "store": true, "temperature": 1.0, "text": {"format": {"type": "text"}}, "tool_choice": "auto", "tools": [], "top_p": 1.0, "truncation": "disabled", "usage": null, "user": null, "metadata": {}}, "model": "gpt-4.1"}
 
-data: {"type": "response.in_progress", "sequence_number": 1, "response": 
-```
-{"id": "resp_68a9837bb9bc8190b403947311db6faa0721186e8fbb89d0", "object": "response", "created_at": 1755939707, "status": "in_progress", "background": false, "content_filters": null, "error": null, "incomplete_details": null, "instructions": null, "max_output_tokens": null, "max_tool_calls": null, "model": "gpt-4.1-data", "output": [], "parallel_tool_calls": true, "previous_response_id": null, "prompt_cache_key": null, "reasoning": {"effort": null, "summary": null}, "safety_identifier": null, "service_tier": "auto", "store": true, "temperature": 1.0, "text": {"format": {"type": "text"}}, "tool_choice": "auto", "tools": [], "top_p": 1.0, "truncation": "disabled", "usage": null, "user": null, "metadata": {}}, "model": "gpt-4.1"} 
+data: {"type": "response.in_progress", "sequence_number": 1, "response": {"id": "resp_68a9837bb9bc8190b403947311db6faa0721186e8fbb89d0", "object": "response", "created_at": 1755939707, "status": "in_progress", "background": false, "content_filters": null, "error": null, "incomplete_details": null, "instructions": null, "max_output_tokens": null, "max_tool_calls": null, "output": [], "parallel_tool_calls": true, "previous_response_id": null, "prompt_cache_key": null, "reasoning": {"effort": null, "summary": null}, "safety_identifier": null, "service_tier": "auto", "store": true, "temperature": 1.0, "text": {"format": {"type": "text"}}, "tool_choice": "auto", "tools": [], "top_p": 1.0, "truncation": "disabled", "usage": null, "user": null, "metadata": {}}, "model": "gpt-4.1"}
 
 data: {"type": "response.output_item.added", "sequence_number": 2, "output_index": 0, "item": {"id": "msg_68a9837c49f081908f568bf9c6065c620721186e8fbb89d0", "type": "message", "status": "in_progress", "content": [], "role": "assistant"}, "model": "gpt-4.1"} 
 
@@ -203,7 +213,7 @@ data: {"type": "response.content_part.done", "sequence_number": 15, "item_id": "
 
 data: {"type": "response.output_item.done", "sequence_number": 16, "output_index": 0, "item": {"id": "msg_68a9837c49f081908f568bf9c6065c620721186e8fbb89d0", "type": "message", "status": "completed", "content": [{"type": "output_text", "annotations": [], "text": "Hello! How can I help you today? 😊"}], "role": "assistant"}, "model": "gpt-4.1"} 
 
-data: {"type": "response.completed", "sequence_number": 17, "response": {"id": "resp_68a9837bb9bc8190b403947311db6faa0721186e8fbb89d0", "object": "response", "created_at": 1755939707, "status": "completed", "background": false, "content_filters": null, "error": null, "incomplete_details": null, "instructions": null, "max_output_tokens": null, "max_tool_calls": null, "model": "gpt-4.1-data", "output": [{"id": "msg_68a9837c49f081908f568bf9c6065c620721186e8fbb89d0", "type": "message", "status": "completed", "content": [{"type": "output_text", "annotations": [], "text": "Hello! How can I help you today? 😊"}], "role": "assistant"}], "parallel_tool_calls": true, "previous_response_id": null, "prompt_cache_key": null, "reasoning": {"effort": null, "summary": null}, "safety_identifier": null, "service_tier": "default", "store": true, "temperature": 1.0, "text": {"format": {"type": "text"}}, "tool_choice": "auto", "tools": [], "top_p": 1.0, "truncation": "disabled", "usage": {"input_tokens": 8, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 11, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 19}, "user": null, "metadata": {}}, "model": "gpt-4.1"}
+data: {"type": "response.completed", "sequence_number": 17, "response": {"id": "resp_68a9837bb9bc8190b403947311db6faa0721186e8fbb89d0", "object": "response", "created_at": 1755939707, "status": "completed", "background": false, "content_filters": null, "error": null, "incomplete_details": null, "instructions": null, "max_output_tokens": null, "max_tool_calls": null, "output": [{"id": "msg_68a9837c49f081908f568bf9c6065c620721186e8fbb89d0", "type": "message", "status": "completed", "content": [{"type": "output_text", "annotations": [], "text": "Hello! How can I help you today? 😊"}], "role": "assistant"}], "parallel_tool_calls": true, "previous_response_id": null, "prompt_cache_key": null, "reasoning": {"effort": null, "summary": null}, "safety_identifier": null, "service_tier": "default", "store": true, "temperature": 1.0, "text": {"format": {"type": "text"}}, "tool_choice": "auto", "tools": [], "top_p": 1.0, "truncation": "disabled", "usage": {"input_tokens": 8, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 11, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 19}, "user": null, "metadata": {}}, "model": "gpt-4.1"}
 
 ```
 
@@ -220,7 +230,7 @@ const options = {
   method: "post",
   headers: {
     accept: "application/json",
-    authorization: "Bearer {token}",
+    authorization: "Bearer YOUR_API_TOKEN",
     "content-type": "application/json",
   },
   body: JSON.stringify({
@@ -231,8 +241,12 @@ const options = {
 };
 
 fetch("https://api.acedata.cloud/openai/responses", options)
-  .then((response) => response.json())
-  .then((response) => console.log(response))
+  .then(async (response) => {
+    if (!response.ok) throw new Error(await response.text());
+    for await (const chunk of response.body.pipeThrough(new TextDecoderStream())) {
+      process.stdout.write(chunk);
+    }
+  })
   .catch((err) => console.error(err));
 ```
 
@@ -251,7 +265,7 @@ url = "https://api.acedata.cloud/openai/responses"
 
 headers = {
     "accept": "application/json",
-    "authorization": "Bearer {token}",
+    "authorization": "Bearer YOUR_API_TOKEN",
     "content-type": "application/json"
 }
 
@@ -346,7 +360,7 @@ The image processing capability of the gpt-4o model is mainly enabled by adding 
 ```
 curl -X POST 'https://api.acedata.cloud/openai/responses' \
 -H 'accept: application/json' \
--H 'authorization: Bearer {token}' \
+-H 'authorization: Bearer YOUR_API_TOKEN' \
 -H 'content-type: application/json' \
 -d '{
     "model": "gpt-4.1",
@@ -367,11 +381,14 @@ curl -X POST 'https://api.acedata.cloud/openai/responses' \
 
 - Python
 
+```python
+import requests
+
 url = "https://api.acedata.cloud/openai/responses"
 
 headers = {
     "accept": "application/json",
-    "authorization": "Bearer {token}",
+    "authorization": "Bearer YOUR_API_TOKEN",
     "content-type": "application/json"
 }
 
@@ -390,36 +407,6 @@ payload = {
         }
     ]
 }
-
-response = requests.post(url, json=payload, headers=headers)
-print(response.text)
-```
-```python
-import requests
-
-url = "https://api.acedata.cloud/openai/chat/completions"
-
-headers = {
-    "accept": "application/json",
-    "authorization": "Bearer {token}",
-    "content-type": "application/json"
-}
-
-payload = {
-    "model": "gpt-4.1",
-    "input": [
-      {
-        "role": "user",
-        "content": [
-          {"type": "input_text", "text": "what is in this image?"},
-          {
-            "type": "input_image",
-            "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Gfp-wisconsin-madison-the-nature-boardwalk.jpg/2560px-Gfp-wisconsin-madison-the-nature-boardwalk.jpg"
-          }
-        ]
-      }
-    ]
-  }
 
 response = requests.post(url, json=payload, headers=headers)
 print(response.text)
