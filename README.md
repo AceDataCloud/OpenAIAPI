@@ -1,6 +1,6 @@
 # OpenAI API
 
-Generate text and build conversations with OpenAI models through Ace Data Cloud.
+[Send a chat message](#quickstart) or [generate an image with GPT Image](#generate-an-image-with-gpt-image-26) through Ace Data Cloud. Both examples use an [application API key](#get-an-api-key).
 
 [API documentation](https://platform.acedata.cloud/documents/openai-chat-completions-integration?lang=en&utm_source=github&utm_medium=referral&utm_campaign=evergreen) · [Models and pricing](https://platform.acedata.cloud/services/openai?utm_source=github&utm_medium=referral&utm_campaign=evergreen) · [中文文档](https://platform.acedata.cloud/documents/openai-chat-completions-integration?lang=zh-cn&utm_source=github&utm_medium=referral&utm_campaign=evergreen)
 
