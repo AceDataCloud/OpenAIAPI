@@ -380,55 +380,6 @@ Then you can get the following result, the field information in the result is co
 ```
 It can be seen that the content of the answer is based on the image, so through the above two methods, you can easily use the text and image processing capabilities of the gpt-4-vision model.
 In addition to gpt-4o, there is a lower-cost model called gpt-4o-mini. gpt-4o-mini is the latest generation of large language models developed by OpenAI, which not only has a fast response speed but is also cheaper and supports multimodal. The use of vision features can refer to the content of using the gpt-4o model mentioned above.
-## GPT-4o Drawing Model
-Request example:
-```json
-{
-  "model": "gpt-4o-image",
-  "messages": [
-    {
-      "role": "user",
-      "content": [
-        {
-          "type": "text",
-          "text": "Generate an image in the style of Studio Ghibli, and wear a hat"
-        },
-        {
-          "type": "file_url",
-          "file_url": {
-            "url": "https://cdn.acedata.cloud/qzx2z1.png"
-          }
-        }
-      ]
-    }
-  ],
-  "stream": false
-}
-```
-Example result:
-```json
-{
-  "id": "chatcmpl-89CXTr5EHi7WgiO3qSzWxvmqwfryP",
-  "object": "chat.completion.chunk",
-  "model": "gpt-4o-image",
-  "created": 1744395060,
-  "choices": [
-    {
-      "index": 0,
-      "message": {
-        "role": "assistant",
-        "content": "{\n  \"prompt\": \"一位长发黑发的年轻女性穿着白色连衣裙，站在风景如画的户外环境中。图像采用吉卜力动画风格，色彩柔和，细节精致。她戴着一顶可爱时尚的帽子，面带温暖而愉快的微笑。背景展示了郁郁葱葱的绿色植物和宁静的氛围，阳光透过树木洒下。\",\n  \"size\": \"1024x1024\"\n}\n\n\n![file-96TSnzJ6MipkZwCmmYEZSA](https://platform.cdn.acedata.cloud/20250412/s8EFrYVqeRWc5SfTmF1SbgBS2WFGXb.webp)\n[下载⏬](https://platform.cdn.acedata.cloud/download/20250412/s8EFrYVqeRWc5SfTmF1SbgBS2WFGXb.webp)\n\n这是以吉卜力风格创作的图像，展示了一位穿着白色连衣裙和时尚帽子的年轻女性，置身于风景如画的户外环境中。柔和温暖的氛围通过细腻的细节和生动的色彩得以体现。"
-      },
-      "finish_reason": "stop"
-    }
-  ],
-  "usage": {
-    "prompt_tokens": 70,
-    "completion_tokens": 17,
-    "total_tokens": 87
-  }
-}
-```
 ## Error Handling
 When calling the API, if an error occurs, the API will return the corresponding error code and message. For example:
 - `400 token_mismatched`：错误请求，可能是由于缺少或无效的参数。
