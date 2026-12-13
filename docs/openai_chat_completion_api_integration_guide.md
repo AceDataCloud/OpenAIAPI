@@ -6,20 +6,18 @@ This document mainly introduces the usage process of the OpenAI Chat Completion 
 
 Compatible model requests accepted by the platform are billed for the selected model's input, output, and cache usage. Chat Completions `usage.prompt_tokens` includes cached tokens; reported cache usage is charged at the corresponding cache rates, rather than charging those tokens again at the regular input rate. Switching API formats does not turn token billing into a fixed per-request fee. Refer to the console's current model prices and the response's `usage.cost` when present for the charge.
 
-## GPT-6.2 Astra and Sol
+## GPT-6.3 Astra, GPT-6.2 Astra and Sol
 
-Use `model: "gpt-6.2-astra"` or `model: "gpt-6.2-sol"` on `/openai/chat/completions` or its public alias `/v1/chat/completions`. Both models accept text and image input, streaming, function tools and structured output. Supported `reasoning_effort` values are `low`, `medium`, `high`, `xhigh` and `max`; start with `low`. The models do not support `none` or `minimal`. Input above 272,000 tokens uses long-context pricing; check the current [model prices](https://platform.acedata.cloud/models) and actual response usage. Availability depends on the live model directory and your credential permissions.
+Use `model: "gpt-6.3-astra"`, `model: "gpt-6.2-astra"` or `model: "gpt-6.2-sol"` on `/openai/chat/completions` or its public alias `/v1/chat/completions`. These models accept text and image input, streaming, function tools and structured output. Supported `reasoning_effort` values are `low`, `medium`, `high`, `xhigh` and `max`; start with `low`. The models do not support `none` or `minimal`. Input above 272,000 tokens uses long-context pricing; check the current [model prices](https://platform.acedata.cloud/models) and actual response usage. Availability depends on the live model directory and your credential permissions.
 
 ## GPT-6.1 Terra
 
 Set `model: "gpt-6.1-terra"` on `/openai/chat/completions` or its public alias `/v1/chat/completions`. It supports text and image input, streaming, function tools and structured output using this endpoint's fields. Supported `reasoning_effort` values are `low`, `medium`, `high`, `xhigh` and `max`; start with `low`, not `none` or `minimal`. Input above 272,000 tokens uses long-context pricing; check current console prices and actual response usage.
 
 ## Application Process
-To use OpenAI Chat Completion API, first open the [Ace Data Cloud Console](https://platform.acedata.cloud/console/applications) and copy your API Token.
-![](https://cdn.acedata.cloud/5hmkdg.jpg)
-If you are not logged in, you will be redirected to sign in and brought back to this page automatically.
-**A single API Token works across every service on the platform — no need to subscribe per service.** New accounts receive free starter credit; when it runs low you can top up your shared balance in the [console](https://platform.acedata.cloud/console/coin).
-> 📘 Full documentation: [OpenAI Chat Completion API →](https://platform.acedata.cloud/documents/openai-chat-completions)
+
+Follow the [General Application key steps](../README.md#get-an-api-key), including the annotated copy-key screenshot, then run the [Quickstart](../README.md#quickstart) for a complete request and response. No separate OpenAI service application is needed. See the [detailed key guide](https://platform.acedata.cloud/documents/platform-credential-create?lang=en), [API reference](https://platform.acedata.cloud/documents/openai-chat-completions?lang=en) and [current pricing](https://platform.acedata.cloud/services/openai?lang=en).
+
 ## Basic Usage
 Next, you can fill in the corresponding content on the interface, as shown in the figure:
 <p><img src="https://cdn.acedata.cloud/jqgg1t.png" width="400" class="m-auto"></p>

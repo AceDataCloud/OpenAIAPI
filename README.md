@@ -113,6 +113,12 @@ Explore the supported endpoints and integration guides for OpenAI generation.
 | [OpenAI Embeddings API](https://platform.acedata.cloud/documents/openai-embeddings?utm_source=github&utm_medium=referral&utm_campaign=evergreen) | `/openai/embeddings` | [OpenAI Embeddings API Integration Guide](docs/openai_embeddings_api_integration_guide.md) |
 | [OpenAI Images Edits API](https://platform.acedata.cloud/documents/openai-images-edits?utm_source=github&utm_medium=referral&utm_campaign=evergreen) | `/openai/images/edits` | [OpenAI Images Edits API Integration Guide](https://platform.acedata.cloud/documents/openai-images-edits-integration?utm_source=github&utm_medium=referral&utm_campaign=evergreen) |
 
+## GPT-6.3 Astra
+
+Select `gpt-6.3-astra` with the same `model` and `messages` fields as the Quickstart, or use `model` and `input` on `/openai/responses` (alias `/v1/responses`). It accepts text and image input and returns text. For Chat Completions, start with `reasoning_effort: "low"`; for Responses, use `reasoning: {"effort": "low"}`. Supported effort levels are `low`, `medium`, `high`, `xhigh` and `max`, not `none` or `minimal`. GPT-6.2 Astra and Sol remain available.
+
+Input above 272,000 tokens uses long-context pricing for the entire request: input and cache rates double, and output rates are 1.5 times the base rates. Check [current pricing](https://platform.acedata.cloud/services/openai?lang=en) and actual response usage. See the [Chat Completions guide](docs/openai_chat_completion_api_integration_guide.md#gpt-63-astra-gpt-62-astra-and-sol) and [Responses guide](docs/openai_responses_api_integration_guide.md#gpt-63-astra-gpt-62-astra-and-sol) for protocol-specific parameters.
+
 ## Chat and Responses Billing
 
 Accepted compatible-model requests on `/openai/chat/completions` (alias `/v1/chat/completions`) and `/openai/responses` (alias `/v1/responses`) are billed for the selected model's input, output, and cache usage, not a fixed fee for switching API formats. Chat Completions `usage.prompt_tokens` and Responses `usage.input_tokens` include cached tokens; reported cache usage is charged at the corresponding cache rates. Check the console's current model prices and the response's `usage.cost` when present. See the [Chat Completions guide](docs/openai_chat_completion_api_integration_guide.md#token-and-cache-billing) and [Responses guide](docs/openai_responses_api_integration_guide.md#token-and-cache-billing) for details.

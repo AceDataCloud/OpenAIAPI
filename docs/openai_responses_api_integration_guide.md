@@ -18,9 +18,9 @@ Read ordinary text from `output` message items containing `output_text` content 
 
 Keep conversation history on the client and pass it in the next request's `input` array. Omit `previous_response_id`; omit `store` or set it to `false`. For `function` tools, execute the function on the client, retain the previous input and complete output items, then append a `function_call_output` with the matching `call_id`. Do not assume server-side conversation storage or built-in tools are available for these models.
 
-## GPT-6.2 Astra and Sol
+## GPT-6.3 Astra, GPT-6.2 Astra and Sol
 
-Use `model: "gpt-6.2-astra"` or `model: "gpt-6.2-sol"` on `/openai/responses` or its public alias `/v1/responses`. Both models accept text and image input, streaming, function tools and structured output. Start with `reasoning: {"effort": "low"}`; supported effort values are `low`, `medium`, `high`, `xhigh` and `max`. The models do not support `none` or `minimal`. Input above 272,000 tokens uses long-context pricing; check the current [model prices](https://platform.acedata.cloud/models) and actual response usage. Availability depends on the live model directory and your credential permissions.
+Use `model: "gpt-6.3-astra"`, `model: "gpt-6.2-astra"` or `model: "gpt-6.2-sol"` on `/openai/responses` or its public alias `/v1/responses`. These models accept text and image input, streaming, function tools and structured output. Start with `reasoning: {"effort": "low"}`; supported effort values are `low`, `medium`, `high`, `xhigh` and `max`. The models do not support `none` or `minimal`. Input above 272,000 tokens uses long-context pricing; check the current [model prices](https://platform.acedata.cloud/models) and actual response usage. Availability depends on the live model directory and your credential permissions.
 
 ## GPT-6.1 Terra
 
