@@ -55,7 +55,7 @@ response = requests.post(url, json=payload, headers=headers)
 print(response.json())
 ```
 ### Response Example
-When the task is found:
+Historical task example for the retired GPT Image 1 model. It illustrates the stored record format, not a supported new-generation request. For a new task, follow the [current image Quickstart](../README.md#generate-an-image-with-gpt-image-26).
 ```json
 {
   "_id": "67a1b2c3d4e5f6a7b8c9d0e1",
@@ -90,7 +90,7 @@ When no task matches the supplied `id` / `trace_id` the API returns an empty obj
 ### Field Description
 - `id` — the task ID generated when the original image request was accepted.
 - `trace_id` — the custom trace identifier you sent with the original request (optional, useful for client-side correlation).
-- `type` — the task type. Tasks submitted via the `gpt-image` series (e.g. `gpt-image-2`) use `images`; `gpt-image-1`, nano-banana and similar models use `images_generations` / `images_edits`; some chat interfaces use `chat_completions_image`.
+- `type` — the task type. Tasks submitted via the `gpt-image` series (e.g. `gpt-image-2`) use `images`; historical `gpt-image-1` tasks, nano-banana and similar models use `images_generations` / `images_edits`; some chat interfaces use `chat_completions_image`.
 - `request` — the request body originally submitted to the image API.
 - `response` — the final response returned once the callback completes.
 - `created_at` / `finished_at` / `duration` — Unix timestamps (seconds) and elapsed seconds.
@@ -121,6 +121,7 @@ curl -X POST 'https://api.acedata.cloud/openai/tasks' \
   }'
 ```
 ### Response Example
+Historical batch lookup for the same retired model; these stored request bodies are not templates for new generation.
 ```json
 {
   "items": [
@@ -153,7 +154,7 @@ submit = requests.post(
     f"{API}/openai/images/generations",
     headers=HEADERS,
     json={
-        "model": "gpt-image-1",
+        "model": "gpt-image-2",
         "prompt": "a watercolor cat sitting on a desk",
         "callback_url": "https://webhook.site/your-uuid",
     },

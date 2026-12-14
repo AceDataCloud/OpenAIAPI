@@ -94,15 +94,15 @@ headers = {
     "content-type": "application/json"
 }
 payload = {
-    "model": "gpt-4",
+    "model": "gpt-5.2",
     "messages": [{"role":"user","content":"hello"}],
     "stream": True
 }
 response = requests.post(url, json=payload, headers=headers)
 print(response.text)
 ```
-The output effect is as follows:
-```json
+Historical streaming excerpt from the retired GPT-4 model. It illustrates the SSE envelope, not a result recorded for the current request model; do not select GPT-4 for new requests.
+```text
 data: {"choices": [{"delta": {"role": "assistant"}, "index": 0}], "created": 1721007348, "id": "chatcmpl-YzczYjVhNjhjMzMwNDQ5MDkyNGYzOGZjZGE1ZGQ5OGU", "model": "gpt-4", "object": "chat.completion.chunk", "recipient": "all"}
 data: {"choices": [{"delta": {"content": "Hi", "role": "assistant"}, "index": 0}], "created": 1721007348, "id": "chatcmpl-YzczYjVhNjhjMzMwNDQ5MDkyNGYzOGZjZGE1ZGQ5OGU", "model": "gpt-4", "object": "chat.completion.chunk", "recipient": "all"}
 data: {"choices": [{"delta": {"content": " there", "role": "assistant"}, "index": 0}], "created": 1721007348, "id": "chatcmpl-YzczYjVhNjhjMzMwNDQ5MDkyNGYzOGZjZGE1ZGQ5OGU", "model": "gpt-4", "object": "chat.completion.chunk", "recipient": "all"}
@@ -132,7 +132,7 @@ const options = {
     "content-type": "application/json",
   },
   body: JSON.stringify({
-    model: "gpt-4",
+    model: "gpt-5.2",
     messages: [{ role: "user", content: "hello" }],
     stream: true,
   }),
@@ -145,7 +145,7 @@ fetch("https://api.acedata.cloud/openai/chat/completions", options)
 Java sample code:
 ```java
 JSONObject jsonObject = new JSONObject();
-jsonObject.put("model", "gpt-4");
+jsonObject.put("model", "gpt-5.2");
 jsonObject.put("messages", [{"role":"user","content":"hello"}]);
 jsonObject.put("stream", true);
 MediaType mediaType = "application/json; charset=utf-8".toMediaType();
@@ -175,13 +175,13 @@ headers = {
     "content-type": "application/json"
 }
 payload = {
-    "model": "gpt-4",
+    "model": "gpt-5.2",
     "messages": [{"role":"user","content":"Hello"},{"role":"assistant","content":"Hi! How can I assist you today?"},{"role":"user","content":"What I say just now?"}]
 }
 response = requests.post(url, json=payload, headers=headers)
 print(response.text)
 ```
-By uploading multiple question words, multi-turn dialogue can be easily achieved, resulting in the following response:
+Pass the conversation history in `messages` for multi-turn dialogue. The following is a historical response from the retired GPT-4 model, not a result recorded for the current request model:
 ```json
 {
   "choices": [
@@ -253,7 +253,7 @@ response = client.chat.completions.create(
             "content": "hello",
         }
     ],
-    model="gpt-4",
+    model="gpt-5.2",
 )
 print(response.text)
 ```
@@ -350,7 +350,7 @@ payload = {
 response = requests.post(url, json=payload, headers=headers)
 print(response.text)
 ```
-Then you can get the following result, the field information in the result is consistent with the above text, specifically as follows:
+The following historical vision example uses the now-retired `gpt-4-vision-preview` model, not the `gpt-4o` request above. It is not a current response example. For a current complete request and result, follow the [Quickstart](../README.md#quickstart).
 ```json
 {
   "id": "chatcmpl-123",
