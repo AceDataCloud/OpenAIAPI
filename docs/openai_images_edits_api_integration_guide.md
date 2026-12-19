@@ -81,6 +81,8 @@ Use the full model IDs: `gpt-image-2.5`, `gpt-image-2.5:reverse`, `gpt-image-2.6
 
 `gpt-image-2`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, and their `:reverse` aliases have a base rate of 0.19 Credits per successful image. Token statistics in a response do not change this per-image billing. Account discounts and final charges are shown in pricing and usage records.
 
+For image edits using `gpt-image-2`, the pre-execution reservation is 0.22 Credits. This is separate from the 0.19 Credit base rate per successful image; use the completed usage record for the final charge.
+
 GPT Image 2.6 standard variants and their `:reverse` aliases have a base rate of 0.22 Credits per successful image, regardless of returned token statistics.
 
 During automatic recovery, the 2 / 2.5 standard variants (including `:reverse` aliases) may use GPT Image 2.5 Flare to complete a request. The requested model ID and per-successful-image billing remain unchanged. GPT Image 2.6 has no cross-model substitution configured.
