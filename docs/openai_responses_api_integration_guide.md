@@ -54,7 +54,8 @@ Common optional parameters:
 - `n`: How many candidate responses to generate at once.
 - `response_format`: Sets the return format.
 - `tools`: Function/tool call definitions.
-- `background`: Whether to run asynchronously in the background.
+
+Do not send `background` in the request. To receive output incrementally, set `stream: true` and read the Server-Sent Events. Older response examples may still include the `background` field in the returned metadata.
 
 <p><img src="https://cdn.acedata.cloud/rsw47a.png" width="400" class="m-auto"></p>
 

@@ -103,7 +103,7 @@ Open `data[0].url` from the response. For reference-image edits, use the [image 
 
 ## APIs and Guides
 
-Explore the supported endpoints and integration guides for OpenAI generation.
+Explore the supported endpoints and integration guides for OpenAI generation. On `/openai/responses` (alias `/v1/responses`), omit `background`. Use `stream: true` for incremental output.
 
 | API | Path | Integration Guidance |
 | ---- | ---- | ------------ |
@@ -129,6 +129,8 @@ Chat Completions `usage.prompt_tokens` and Responses `usage.input_tokens` includ
 
 The Responses endpoint also accepts `gemini-3.8-flash`, `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-hydrogen` and `gemini-4-neon` for text or image input and text output. Use `/openai/responses` or `/v1/responses` with `model` and `input`; read `output_text` content blocks inside `output`. Omit `store` or set it to `false`, omit `previous_response_id`, and pass client-managed history in `input`. See the [Responses guide](docs/openai_responses_api_integration_guide.md#gemini-38-flash-and-gemini-4) for streaming and client-executed function tools.
 
+Realtime retains its existing per-turn billing.
+
 ## Regional catalog availability
 
 The OpenAI image generation and editing APIs and their companion guides are hidden from the mainland-China catalog. Check the catalog available to your region before following the image examples below; these global reference examples do not establish regional availability.
@@ -139,15 +141,3 @@ The OpenAI image generation and editing APIs and their companion guides are hidd
 - For insufficient balance, open the application and review its balance and the current service price.
 - For request validation errors, compare the model and required fields with the linked API reference.
 - For a long-running or failed task, retain `task_id` and `trace_id` when contacting [support](https://platform.acedata.cloud/support?utm_source=github&utm_medium=referral&utm_campaign=evergreen).
-
-## Trial account concurrency
-
-Accounts with neither a successful paid top-up nor an administrator's manual credit addition may run **one billable request at a time across the entire account**, shared by all API keys and services. Rewards, redemption cards and transferred credits do not count as paid top-ups. A successful paid top-up or manual credit addition removes this trial restriction; balance and key usage-limit checks still apply.
-
-A new billable request returns `429 too_many_requests` while another is running. Wait for the active request's final result before submitting the next one. Free task polling remains available.
-
-For async APIs, acceptance or a task ID is not completion: keep querying the same task until its final result. A disconnect or proxy timeout does not mean execution stopped. If a task has no terminal result for a long time, contact support with `trace_id`.
-
-This restriction changes neither trial API availability nor pricing; fees are settled after execution based on actual usage.
-
-Realtime connection authentication does not occupy this ordinary-request slot and retains its existing per-turn billing.
