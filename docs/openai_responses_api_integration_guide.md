@@ -6,6 +6,10 @@ The Responses API uses the OpenAI-compatible request and response format. Input 
 
 Compatible model requests accepted by the platform are billed for the selected model's input, output, and cache usage. Responses `usage.input_tokens` includes reported cached tokens; the cached portion is charged at the corresponding cache rate, rather than charging those tokens again at the regular input rate. Switching API formats does not turn token billing into a fixed per-request fee. Refer to the console's current model prices and the response's `usage.cost` when present for the charge.
 
+## Compatibility IDs for text requests
+
+On `POST /v1/responses` (alias `/openai/responses`), set `model` to `claude-opus-5-6`, `claude-sonnet-5-6`, `gemini-helium`, `deepseek-v4.1-flash-1214`, or `MiniMax-M4` and send a text `input`. Read `output_text` blocks from message items in `output`; with `stream: true`, read `response.output_text.delta` events through `response.completed`. The response `model` preserves the requested ID even when a different model serves the alias. Text and streaming support does not imply support for images, tools, or stored conversations.
+
 ## Gemini 3.8 Flash and Gemini 4
 
 Use `gemini-3.8-flash`, `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-hydrogen` or `gemini-4-neon` on `POST /v1/responses` (also available at `/openai/responses`). These models accept text or image input and generate text. A minimal request body is:

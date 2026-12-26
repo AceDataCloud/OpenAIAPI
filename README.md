@@ -109,7 +109,7 @@ Explore the supported endpoints and integration guides for OpenAI generation. On
 | ---- | ---- | ------------ |
 | [OpenAI Chat Completions API](https://platform.acedata.cloud/documents/openai-chat-completions?utm_source=github&utm_medium=referral&utm_campaign=evergreen) | `/openai/chat/completions` | [OpenAI Chat Completion API Integration Guide](https://platform.acedata.cloud/documents/openai-chat-completions-integration?utm_source=github&utm_medium=referral&utm_campaign=evergreen) |
 | [OpenAI Images Generations API](https://platform.acedata.cloud/documents/openai-images-generations?utm_source=github&utm_medium=referral&utm_campaign=evergreen) | `/openai/images/generations` | [OpenAI Images Generations API Integration Guide](https://platform.acedata.cloud/documents/openai-images-generations-integration?utm_source=github&utm_medium=referral&utm_campaign=evergreen) |
-| [OpenAI Responses API](https://platform.acedata.cloud/documents/openai-responses?utm_source=github&utm_medium=referral&utm_campaign=evergreen) | `/openai/responses` | [OpenAI Responses API Integration Guide](https://platform.acedata.cloud/documents/openai-v1-responses-integration?utm_source=github&utm_medium=referral&utm_campaign=evergreen) |
+| [OpenAI Responses API](https://platform.acedata.cloud/documents/openai-responses?lang=en&utm_source=github&utm_medium=referral&utm_campaign=evergreen) | `/openai/responses` | [OpenAI Responses API Integration Guide](https://platform.acedata.cloud/documents/openai-v1-responses-integration?lang=en&utm_source=github&utm_medium=referral&utm_campaign=evergreen) |
 | [OpenAI Embeddings API](https://platform.acedata.cloud/documents/openai-embeddings?utm_source=github&utm_medium=referral&utm_campaign=evergreen) | `/openai/embeddings` | [OpenAI Embeddings API Integration Guide](docs/openai_embeddings_api_integration_guide.md) |
 | [OpenAI Images Edits API](https://platform.acedata.cloud/documents/openai-images-edits?utm_source=github&utm_medium=referral&utm_campaign=evergreen) | `/openai/images/edits` | [OpenAI Images Edits API Integration Guide](https://platform.acedata.cloud/documents/openai-images-edits-integration?utm_source=github&utm_medium=referral&utm_campaign=evergreen) |
 
@@ -124,6 +124,8 @@ Input above 272,000 tokens uses long-context pricing for the entire request: inp
 When paying with an application balance, billable requests on `/openai/chat/completions` (alias `/v1/chat/completions`) and `/openai/responses` (alias `/v1/responses`) reserve 0.1 Credits before execution. This is not the final charge: both formats are billed for the selected model's input, output, and cache usage.
 
 Chat Completions `usage.prompt_tokens` and Responses `usage.input_tokens` include cached tokens; reported cache usage is charged at the corresponding cache rates. Check the console's current model prices and the response's `usage.cost` when present. See the [Chat Completions guide](docs/openai_chat_completion_api_integration_guide.md#token-and-cache-billing) and [Responses guide](docs/openai_responses_api_integration_guide.md#token-and-cache-billing) for details.
+
+For newer text and streaming compatibility IDs, including `gemini-helium`, see the [Responses guide](docs/openai_responses_api_integration_guide.md#compatibility-ids-for-text-requests). The response retains the requested ID even when a different model serves the request.
 
 ## Gemini on Responses
 
